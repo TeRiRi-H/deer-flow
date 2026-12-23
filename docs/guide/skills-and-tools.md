@@ -281,6 +281,9 @@ The bundled chart-visualization command does the same for an unknown chart tool,
 a spec missing `tool`, or a chart-service HTTP failure. Successful chart URLs,
 including spreadsheets (`generate_spreadsheet`), stay on stdout. A mixed batch
 still prints URLs for the charts that succeeded, then exits with status 1.
+For non-map charts, the selected tool determines the request `type` and the CLI
+sets `source` to `chart-visualization-creator`. It ignores `args.type` and
+`args.source` but preserves fields with those names inside the chart data.
 The `tool` field must be a string naming a registered chart tool. The CLI rejects
 inherited names like `constructor` and arrays like `["generate_spreadsheet"]`
 before making a request.

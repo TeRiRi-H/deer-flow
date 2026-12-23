@@ -123,6 +123,22 @@ def test_generate_spreadsheet_is_mapped_and_prints_url(tmp_path):
     assert calls[0]["url"] == "http://127.0.0.1:9/api/gpt-vis"
 
 
+def test_chart_args_cannot_override_request_type_or_source(tmp_path):
+    rows = [{"type": "retail", "source": "store"}]
+    spec = {
+        "tool": "generate_spreadsheet",
+        "args": {"type": "bar", "source": "custom", "data": rows},
+    }
+    result, calls = _run(tmp_path, spec)
+
+    assert result.returncode == 0, result.stderr
+    assert len(calls) == 1
+    body = json.loads(calls[0]["body"])
+    assert body["type"] == "spreadsheet"
+    assert body["source"] == "chart-visualization-creator"
+    assert body["data"] == rows
+
+
 @pytest.mark.parametrize(
     "tool, name",
     [

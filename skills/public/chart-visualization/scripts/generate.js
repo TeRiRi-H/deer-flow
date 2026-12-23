@@ -63,9 +63,9 @@ async function httpPost(url, payload) {
 async function generateChartUrl(chartType, options) {
   const url = getVisRequestServer();
   const payload = {
+    ...options,
     type: chartType,
     source: "chart-visualization-creator",
-    ...options,
   };
 
   const data = await httpPost(url, payload);
